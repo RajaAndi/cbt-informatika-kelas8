@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi CBT ANBK - Informatika Kelas VIII (Perangkat Lunak Aplikasi)</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#172554',
+                            950: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar agar lebih rapi dan modern khas ANBK */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .kbd-tag {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #f1f5f9;
+            padding: 0.1rem 0.4rem;
+            border-radius: 0.3rem;
+            border: 1px solid #cbd5e1;
+            font-size: 0.88em;
+            font-weight: 600;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col">
+
+    <!-- ==================== 1. HALAMAN LOGIN PESERTA ==================== -->
+    <div id="login-screen" class="flex-grow flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-navy-900 to-slate-800">
+        <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-slate-200/20">
+            
+            <!-- Panel Kiri: Informasi Ujian -->
+            <div class="lg:col-span-5 bg-navy-900 text-white p-8 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div>
+                    <div class="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-emerald-300 border border-white/10 mb-6">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        Pusmendik • Simulasi CBT
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-3">
+                        Penilaian Sumatif & Simulasi ANBK
+                    </h1>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        Sistem Ujian Berbasis Komputer (Computer Based Test) standar Kurikulum Merdeka untuk evaluasi kompetensi literasi digital & aplikasi perkantoran.
+                    </p>
+                </div>
+
+                <div class="space-y-3 bg-slate-950/40 p-4 rounded-xl border border-white/10 text-sm">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                        <span class="text-slate-400">Mata Pelajaran</span>
+                        <span class="font-semibold text-white">Informatika</span>
+                    </div>
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                        <span class="text-slate-400">Jenjang / Kelas</span>
+                        <span class="font-semibold text-white">SMP / Kelas VIII</span>
+                    </div>
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                        <span class="text-slate-400">Materi Utama</span>
+                        <span class="font-semibold text-emerald-400 text-right">Perangkat Lunak Aplikasi</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400">Jumlah Soal & Waktu</span>
+                        <span class="font-mono font-semibold text-amber-300">25 Soal • 90 Menit</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Kanan: Form Login -->
+            <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center bg-white">
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-navy-800 flex items-center justify-center border border-blue-100">
+                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Konfirmasi Data Peserta</h2>
+                            <p class="text-xs text-slate-500">Silakan lengkapi identitas Anda sebelum memulai sesi ujian.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pesan Error Inline -->
+                <div id="login-error" class="hidden mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-2.5">
+                    <i data-lucide="alert-circle" class="w-5 h-5 shrink-0 text-rose-600"></i>
+                    <span id="login-error-text">Mohon isi Nama Lengkap dan pilih Kelas Anda.</span>
+                </div>
+
+                <form id="login-form" class="space-y-5">
+                    <div>
+                        <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Peserta</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                            </div>
+                            <input type="text" id="student-name" placeholder="Contoh: Nabila Putri" 
+                                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-sm focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Kelas Peserta</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                </div>
+                                <select id="student-class" 
+                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-sm focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition appearance-none">
+                                    <option value="">-- Pilih Kelas --</option>
+                                    <option value="VIII - A">Kelas VIII - A</option>
+                                    <option value="VIII - B">Kelas VIII - B</option>
+                                    <option value="VIII - C">Kelas VIII - C</option>
+                                    <option value="VIII - D">Kelas VIII - D</option>
+                                    <option value="VIII - E">Kelas VIII - E</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Token Sesi</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                                </div>
+                                <input type="text" value="INF8APP" readonly 
+                                    class="w-full pl-10 pr-4 py-3 bg-slate-100 border border-slate-200 rounded-xl text-slate-600 font-mono font-bold text-sm cursor-not-allowed">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 text-xs text-slate-600 space-y-1">
+                        <p class="font-semibold text-navy-900 flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-4 h-4 text-blue-600"></i> Petunjuk Singkat Ujian:
+                        </p>
+                        <ul class="list-disc list-inside space-y-0.5 pl-1">
+                            <li>Terdiri atas 25 soal: Pilihan Ganda (10), PG Kompleks (4), Soal Bergambar (3), Benar-Salah (4), dan Isian Singkat (4).</li>
+                            <li>Waktu pengerjaan <strong>90 menit</strong>. Hasil ujian otomatis tersimpan ke Google Spreadsheet.</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+                        <span>MULAI UJIAN SEKARANG</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Tombol Pengaturan Guru / Rekap Nilai Spreadsheet -->
+                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <span id="login-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span> Spreadsheet belum dihubungkan
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openRecapModal()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="table-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <span>Rekap Nilai</span>
+                            </button>
+                            <button type="button" onclick="toggleSetupGuideModal()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-navy-800 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                                <span>Setup Spreadsheet</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. HALAMAN UTAMA CBT (EXAM INTERFACE) ==================== -->
+    <div id="exam-screen" class="hidden flex-col h-screen overflow-hidden">
+        
+        <!-- Header Khas ANBK -->
+        <header class="bg-navy-900 text-white shadow-md z-20 shrink-0 border-b border-navy-800">
+            <div class="max-w-full mx-auto px-4 py-2.5 flex items-center justify-between gap-4">
+                <!-- Logo & Info Mapel -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-white text-navy-900 flex items-center justify-center font-extrabold shadow-inner shrink-0">
+                        <i data-lucide="monitor-check" class="w-6 h-6 text-navy-800"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm sm:text-base tracking-tight">CBT SIMULASI ANBK</span>
+                            <span class="hidden md:inline-block px-2 py-0.5 text-[11px] font-semibold bg-blue-800 text-blue-100 rounded border border-blue-700">Kurikulum Merdeka</span>
+                        </div>
+                        <p class="text-xs text-slate-300 truncate max-w-[200px] sm:max-w-md">Informatika Kelas VIII • Perangkat Lunak Aplikasi & Fitur</p>
+                    </div>
+                </div>
+
+                <!-- Identitas Siswa & Timer -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <!-- Identitas Peserta (Desktop) -->
+                    <div class="hidden sm:flex items-center gap-2.5 bg-navy-950/60 px-3.5 py-1.5 rounded-lg border border-white/10">
+                        <div class="w-7 h-7 rounded-full bg-emerald-600/20 text-emerald-400 flex items-center justify-center font-bold text-xs border border-emerald-500/30">
+                            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <div class="text-left leading-tight">
+                            <div id="header-student-name" class="text-xs font-bold text-white truncate max-w-[140px]">Nama Siswa</div>
+                            <div id="header-student-class" class="text-[11px] text-slate-400">Kelas VIII</div>
+                        </div>
+                    </div>
+
+                    <!-- Timer Countdown -->
+                    <div id="timer-box" class="flex items-center gap-2 bg-slate-900 border border-slate-700 px-3.5 py-1.5 rounded-lg shadow-inner">
+                        <i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i>
+                        <div class="text-right">
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Sisa Waktu</div>
+                            <div id="timer-display" class="font-mono font-bold text-sm sm:text-base text-emerald-400 tracking-wider leading-tight">01:30:00</div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Toggle Daftar Soal (Mobile/Tablet) -->
+                    <button id="toggle-nav-btn" onclick="toggleMobileNav()" 
+                        class="lg:hidden flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3 py-2 rounded-lg text-xs font-semibold shadow transition">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span class="hidden xs:inline">Daftar Soal</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sub-Header Info Nomor Soal & Font Size Control -->
+        <div class="bg-white border-b border-slate-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5">
+                <span class="bg-navy-800 text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-md shadow-sm">
+                    SOAL NO. <span id="current-q-num" class="font-mono text-base">1</span>
+                </span>
+                <span id="current-q-type" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                    Pilihan Ganda
+                </span>
+                <span id="current-q-level" class="hidden sm:inline-block text-xs font-medium px-2 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    Sangat Mudah
+                </span>
+            </div>
+
+            <!-- Kontrol Ukuran Teks -->
+            <div class="flex items-center gap-1.5 text-xs text-slate-500">
+                <span class="hidden sm:inline mr-1">Ukuran Teks:</span>
+                <button onclick="setFontSize('text-sm')" class="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer" title="Kecil">A-</button>
+                <button onclick="setFontSize('text-base')" class="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer" title="Normal">A</button>
+                <button onclick="setFontSize('text-lg')" class="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer" title="Besar">A+</button>
+            </div>
+        </div>
+
+        <!-- Area Utama Split-Screen + Sidebar Navigasi -->
+        <div class="flex-grow flex overflow-hidden relative">
+            
+            <!-- KONTEN UTAMA: Split Screen (Kiri: Stimulus/Gambar, Kanan: Pertanyaan & Opsi) -->
+            <main id="question-workspace" class="flex-grow grid grid-cols-1 md:grid-cols-12 overflow-y-auto md:overflow-hidden bg-slate-100">
+                
+                <!-- PANEL KIRI: STIMULUS / WACANA / DIAGRAM GAMBAR -->
+                <section class="md:col-span-5 lg:col-span-5 bg-white md:border-r border-slate-200 flex flex-col md:h-full md:overflow-hidden">
+                    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2 text-navy-900 font-bold text-xs uppercase tracking-wider">
+                            <i data-lucide="book-open" class="w-4 h-4 text-blue-600"></i>
+                            <span id="stimulus-panel-title">Stimulus / Konteks Materi</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400 font-medium">Amati dengan teliti</span>
+                    </div>
+                    <div id="stimulus-container" class="p-5 sm:p-6 overflow-y-auto flex-grow text-slate-700 leading-relaxed text-base space-y-4">
+                        <!-- Konten Stimulus / Gambar SVG di-render via JS -->
+                    </div>
+                </section>
+
+                <!-- PANEL KANAN: PERTANYAAN & JAWABAN -->
+                <section class="md:col-span-7 lg:col-span-7 bg-slate-50/50 flex flex-col md:h-full md:overflow-hidden border-t md:border-t-0 border-slate-200">
+                    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2 text-navy-900 font-bold text-xs uppercase tracking-wider">
+                            <i data-lucide="help-circle" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Pertanyaan & Lembar Jawab</span>
+                        </div>
+                        <span id="instruction-hint" class="text-[11px] font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+                            Pilih satu jawaban yang paling tepat
+                        </span>
+                    </div>
+                    
+                    <div id="answer-container" class="p-5 sm:p-6 overflow-y-auto flex-grow space-y-6 text-base">
+                        <!-- Pertanyaan dan Input Jawaban di-render via JS -->
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- SIDEBAR KANAN: NAVIGASI BUTIR SOAL (1 - 25) -->
+            <aside id="nav-sidebar" class="fixed inset-y-0 right-0 z-30 w-72 bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 lg:shadow-none lg:w-72 xl:w-80 flex flex-col shrink-0">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <div class="flex items-center gap-2 font-bold text-slate-800 text-sm">
+                        <i data-lucide="grid" class="w-4 h-4 text-navy-800"></i>
+                        <span>Navigasi Butir Soal</span>
+                    </div>
+                    <button onclick="toggleMobileNav()" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Ringkasan Progres -->
+                <div class="px-4 py-3 bg-white border-b border-slate-100 grid grid-cols-3 gap-2 text-center text-xs">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-1.5">
+                        <div id="count-answered" class="font-bold text-emerald-700 text-sm">0</div>
+                        <div class="text-[10px] text-emerald-600">Dijawab</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-1.5">
+                        <div id="count-doubt" class="font-bold text-amber-700 text-sm">0</div>
+                        <div class="text-[10px] text-amber-600">Ragu-ragu</div>
+                    </div>
+                    <div class="bg-slate-100 border border-slate-200 rounded-lg p-1.5">
+                        <div id="count-unanswered" class="font-bold text-slate-700 text-sm">25</div>
+                        <div class="text-[10px] text-slate-500">Kosong</div>
+                    </div>
+                </div>
+
+                <!-- Grid Nomor Soal 1 - 25 -->
+                <div class="p-4 overflow-y-auto flex-grow">
+                    <div id="question-grid" class="grid grid-cols-5 gap-2">
+                        <!-- Tombol nomor 1..25 di-render via JS -->
+                    </div>
+                </div>
+
+                <!-- Legenda Warna Status -->
+                <div class="p-4 bg-slate-50 border-t border-slate-200 text-xs space-y-2">
+                    <div class="font-semibold text-slate-700 mb-1">Keterangan Status:</div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-emerald-500 inline-block shrink-0 shadow-sm"></span>
+                        <span class="text-slate-600">Sudah dijawab valid</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-amber-400 inline-block shrink-0 shadow-sm"></span>
+                        <span class="text-slate-600">Ditandai Ragu-ragu</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-slate-200 border border-slate-300 inline-block shrink-0"></span>
+                        <span class="text-slate-600">Belum dijawab</span>
+                    </div>
+                    <button onclick="openSubmitModal()" class="mt-3 w-full py-2.5 px-4 bg-navy-800 hover:bg-navy-900 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Hentikan & Kumpulkan</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Backdrop Mobile Sidebar -->
+            <div id="nav-backdrop" onclick="toggleMobileNav()" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden backdrop-blur-xs"></div>
+        </div>
+
+        <!-- Footer Navigasi Bawah -->
+        <footer class="bg-white border-t border-slate-200 px-4 py-3 shrink-0 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.03)]">
+            <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+                
+                <!-- Tombol Soal Sebelumnya -->
+                <button id="btn-prev" onclick="prevQuestion()" 
+                    class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    <span>Soal Sebelumnya</span>
+                </button>
+
+                <!-- Tombol Toggle Ragu-Ragu -->
+                <label id="doubt-toggle-label" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-400 hover:bg-amber-500 text-slate-900 shadow-sm cursor-pointer select-none transition">
+                    <input type="checkbox" id="doubt-checkbox" onchange="toggleDoubt()" class="w-4 h-4 rounded text-amber-700 focus:ring-0 accent-slate-900 cursor-pointer">
+                    <span>Ragu-Ragu</span>
+                </label>
+
+                <!-- Tombol Soal Berikutnya / Selesai Ujian -->
+                <div class="flex items-center gap-2">
+                    <button id="btn-next" onclick="nextQuestion()" 
+                        class="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">
+                        <span>Soal Berikutnya</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <button id="btn-finish" onclick="openSubmitModal()" 
+                        class="hidden flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition cursor-pointer">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Selesai Ujian</span>
+                    </button>
+                </div>
+
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== 3. MODAL KONFIRMASI BERTAHAP SELESAI UJIAN ==================== -->
+    <div id="submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <!-- Header Modal -->
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base">Konfirmasi Penyelesaian Ujian</h3>
+                    <p class="text-xs text-slate-300">Pastikan seluruh jawaban telah diperiksa</p>
+                </div>
+            </div>
+
+            <!-- Konten Modal Step 1: Rangkuman Sesi -->
+            <div id="modal-step-1" class="p-6 space-y-4">
+                <p class="text-sm text-slate-600">Berikut adalah ringkasan status pengerjaan soal Anda saat ini:</p>
+                
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5 text-sm">
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Soal Terjawab</span>
+                        <span id="modal-stat-answered" class="font-bold text-emerald-700">0 Soal</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Masih Ragu-ragu</span>
+                        <span id="modal-stat-doubt" class="font-bold text-amber-600">0 Soal</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> Belum Dijawab</span>
+                        <span id="modal-stat-unanswered" class="font-bold text-rose-600">0 Soal</span>
+                    </div>
+                </div>
+
+                <div id="modal-warning-box" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2">
+                    <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-600"></i>
+                    <span>Anda masih memiliki soal yang <strong>belum dijawab</strong> atau berstatus <strong>ragu-ragu</strong>. Apakah Anda tetap ingin melanjutkan pengumpulan?</span>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+                        Kembali ke Soal
+                    </button>
+                    <button onclick="goToModalStep2()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition cursor-pointer">
+                        Lanjutkan Konfirmasi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Konten Modal Step 2: Konfirmasi Final -->
+            <div id="modal-step-2" class="hidden p-6 space-y-5">
+                <div class="text-center space-y-2">
+                    <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center mb-2">
+                        <i data-lucide="check-square" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-slate-900">Kumpulkan Jawaban Sekarang?</h4>
+                    <p class="text-sm text-slate-600">Setelah dikumpulkan, Anda tidak dapat mengubah jawaban kembali dan sistem akan langsung menampilkan skor serta pembahasan.</p>
+                </div>
+
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <label class="flex items-center gap-3 cursor-pointer select-none">
+                        <input type="checkbox" id="final-confirm-checkbox" onchange="toggleFinalSubmitBtn()" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
+                        <span class="text-xs font-semibold text-slate-700">Saya menyatakan telah selesai mengerjakan ujian dengan jujur.</span>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-end gap-3">
+                    <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+                        Batal
+                    </button>
+                    <button id="btn-final-submit" disabled onclick="submitExam(false)" 
+                        class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white shadow transition cursor-pointer disabled:cursor-not-allowed">
+                        Ya, Selesai & Lihat Skor
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. HALAMAN HASIL & DASHBOARD EVALUASI ==================== -->
+    <div id="result-screen" class="hidden flex-col min-h-screen bg-slate-100">
+        
+        <!-- Header Dashboard Hasil -->
+        <header class="bg-navy-900 text-white shadow-md sticky top-0 z-20">
+            <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight">Laporan Hasil Evaluasi CBT</h1>
+                        <p class="text-xs text-slate-300">Informatika Kelas VIII • Perangkat Lunak Aplikasi & Fitur</p>
+                    </div>
+                </div>
+                <button onclick="location.reload()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/15 transition flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Ulangi Simulasi</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
+            
+            <!-- Banner Auto-Submit jika waktu habis -->
+            <div id="autosubmit-banner" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 flex items-center gap-3 shadow-sm">
+                <i data-lucide="clock-alert" class="w-6 h-6 text-amber-600 shrink-0"></i>
+                <div class="text-sm">
+                    <strong>Waktu Ujian Telah Habis!</strong> Sistem secara otomatis menyimpan dan mengkalkulasi seluruh jawaban terakhir Anda.
+                </div>
+            </div>
+
+            <!-- Banner Status Pengiriman ke Google Spreadsheet -->
+            <div id="sync-status-banner" class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div id="sync-icon-wrapper" class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
+                    </div>
+                    <div>
+                        <h4 id="sync-status-title" class="font-bold text-sm">Menyimpan Hasil ke Google Spreadsheet...</h4>
+                        <p id="sync-status-desc" class="text-xs text-blue-700">Mengirim data nilai peserta ke server rekapitulasi guru.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-retry-sync" onclick="retrySyncToSpreadsheet()" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Kirim Ulang</span>
+                    </button>
+                    <button onclick="openRecapModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+                        <span>Lihat Rekap Spreadsheet</span>
+                    </button>
+                    <button onclick="toggleSetupGuideModal()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="settings" class="w-3.5 h-3.5 text-navy-800"></i>
+                        <span>Atur URL Spreadsheet</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Ringkasan Skor & Infografis -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Kartu Skor Utama -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Identitas Peserta</span>
+                            <h2 id="res-student-name" class="text-xl font-extrabold text-slate-900 mt-0.5">-</h2>
+                            <p id="res-student-class" class="text-sm font-medium text-navy-800">-</p>
+                        </div>
+                        <span id="res-predicate-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                            Sangat Kompeten
+                        </span>
+                    </div>
+
+                    <div class="my-6 flex items-center gap-6">
+                        <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 text-white flex flex-col items-center justify-center shadow-lg shrink-0">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Nilai Akhir</span>
+                            <span id="res-final-score" class="text-4xl font-extrabold font-mono text-emerald-400 mt-0.5">0</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-slate-600">
+                            <p>Skala penilaian: <strong>0 - 100</strong> (4 poin/soal)</p>
+                            <p>Durasi pengerjaan: <strong id="res-duration" class="font-mono text-slate-800">-</strong></p>
+                            <p id="res-feedback-text" class="text-xs text-slate-500 leading-relaxed">Pertahankan pemahaman materi aplikasi perkantoran Anda!</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>Kurikulum Merdeka • Fase D</span>
+                        <span>25 Butir Soal Evaluasi</span>
+                    </div>
+                </div>
+
+                <!-- Kartu Infografis Statistik Jawaban -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base mb-1">Infografis Analisis Jawaban</h3>
+                        <p class="text-xs text-slate-500 mb-5">Distribusi ketepatan jawaban berdasarkan 25 butir soal Perangkat Lunak Aplikasi.</p>
+                        
+                        <!-- Bar Chart Horizontal Proporsional -->
+                        <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden flex mb-6 shadow-inner">
+                            <div id="bar-correct" style="width: 0%" class="bg-emerald-500 h-full transition-all duration-700" title="Benar Penuh"></div>
+                            <div id="bar-partial" style="width: 0%" class="bg-amber-400 h-full transition-all duration-700" title="Sebagian Benar"></div>
+                            <div id="bar-wrong" style="width: 0%" class="bg-rose-500 h-full transition-all duration-700" title="Salah"></div>
+                            <div id="bar-skipped" style="width: 0%" class="bg-slate-300 h-full transition-all duration-700" title="Terlewati"></div>
+                        </div>
+
+                        <!-- 3 Kotak Metrik -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold text-emerald-800">BENAR</span>
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+                                </div>
+                                <div id="res-correct-count" class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-700">0</div>
+                                <div id="res-correct-pct" class="text-xs text-emerald-600 mt-0.5">0% dari total</div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold text-rose-800">SALAH / PARSIAL</span>
+                                    <i data-lucide="x-circle" class="w-4 h-4 text-rose-600"></i>
+                                </div>
+                                <div id="res-wrong-count" class="text-2xl sm:text-3xl font-extrabold font-mono text-rose-700">0</div>
+                                <div id="res-wrong-pct" class="text-xs text-rose-600 mt-0.5">0% dari total</div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold text-slate-700">TERLEWATI</span>
+                                    <i data-lucide="minus-circle" class="w-4 h-4 text-slate-500"></i>
+                                </div>
+                                <div id="res-skipped-count" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-700">0</div>
+                                <div id="res-skipped-pct" class="text-xs text-slate-500 mt-0.5">0% dari total</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-500">Filter Tampilan Review Lembar Jawaban:</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="filterReview('all')" class="filter-btn px-3 py-1.5 rounded-lg font-semibold bg-navy-800 text-white cursor-pointer" data-filter="all">Semua (25)</button>
+                            <button onclick="filterReview('correct')" class="filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" data-filter="correct">Benar</button>
+                            <button onclick="filterReview('wrong')" class="filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" data-filter="wrong">Salah / Kosong</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- REVIEW LEMBAR JAWABAN & LANGKAH PEMBAHASAN -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-navy-800 text-white flex items-center justify-center">
+                            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Review Lembar Jawaban & Pembahasan</h2>
+                            <p class="text-xs text-slate-500">Pelajari perbandingan jawaban Anda dengan kunci jawaban serta pembahasan lengkap setiap nomor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="review-list" class="space-y-5">
+                    <!-- Kartu review setiap nomor soal di-render via JS -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==================== 5. MODAL PANDUAN INTEGRASI SPREADSHEET & GITHUB ==================== -->
+    <div id="setup-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="database" class="w-5 h-5 text-emerald-400"></i>
+                    <h3 class="font-bold text-base">Koneksi Google Spreadsheet & Link GitHub</h3>
+                </div>
+                <button onclick="toggleSetupGuideModal()" class="p-1.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700">
+                
+                <!-- Form Input URL Langsung (Tanpa Edit Kode) -->
+                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+                    <label for="input-script-url" class="block font-bold text-navy-900 text-xs sm:text-sm">
+                        Tempel URL Web App Google Apps Script Anda di sini:https://script.google.com/macros/s/AKfycbyMZQlxUdHm5tyqUcB-Az3LMeUu1FEY7fa2Aau9HBprbayvnJ4abN0C_AsHOzSCsaX3FQ/exec
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="url" id="input-script-url" placeholder="https://script.google.com/macros/s/.../exec" 
+                            class="flex-grow px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-mono text-slate-800 focus:ring-2 focus:ring-emerald-600 outline-none">
+                        <button type="button" onclick="saveScriptUrlFromUI()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+                            Simpan URL
+                        </button>
+                    </div>
+                    <!-- Generator Link GitHub Siap Bagikan ke Siswa -->
+                    <div id="shareable-github-box" class="hidden pt-2 border-t border-emerald-200/80 space-y-1.5">
+                        <p class="text-xs font-semibold text-emerald-900">Tautan GitHub Pages Siap Bagikan ke Siswa (Otomatis Terhubung):</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="shareable-github-url" readonly class="flex-grow px-3 py-1.5 bg-white border border-emerald-300 rounded-lg text-[11px] font-mono text-slate-700">
+                            <button type="button" onclick="copyShareableUrl()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold shrink-0 cursor-pointer">
+                                Salin Link
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-navy-900">Kode Google Apps Script (Dukung Simpan & Baca Rekap)</h4>
+                        <button type="button" onclick="copyAppsScriptCode()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+                            Salin Kode Script
+                        </button>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600">
+                        <li>Buka <strong>Google Sheets</strong> baru, buat header baris 1: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">Waktu | Nama | Kelas | Nilai | Benar | Salah_Parsial | Kosong | Durasi | Detail_Jawaban</code></li>
+                        <li>Buka <strong>Ekstensi &rarr; Apps Script</strong>, tempel kode di bawah, lalu <strong>Deploy &rarr; Web App (Akses: Anyone / Siapa saja)</strong>:</li>
+                    </ol>
+                    <pre id="apps-script-code" class="bg-slate-900 text-emerald-300 p-3.5 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    new Date(),
+    data.nama,
+    data.kelas,
+    data.nilai,
+    data.benar,
+    data.salahParsial,
+    data.kosong,
+    data.durasi,
+    data.detailJawaban
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status: "success"}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var result = [];
+  for (var i = 1; i &lt; rows.length; i++) {
+    result.push({
+      waktu: rows[i][0],
+      nama: rows[i][1],
+      kelas: rows[i][2],
+      nilai: rows[i][3],
+      benar: rows[i][4],
+      salahParsial: rows[i][5],
+      kosong: rows[i][6],
+      durasi: rows[i][7]
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify(result))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                </div>
+
+                <div class="space-y-1">
+                    <h4 class="font-bold text-navy-900">Cara Upload ke GitHub Pages:</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Unggah file HTML ini sebagai <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">index.html</code> ke repositori GitHub Anda, lalu aktifkan <strong>Settings &rarr; Pages &rarr; Branch: main</strong>. Anda juga dapat langsung menempelkan URL Web App ke konstanta <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">DEFAULT_SCRIPT_URL</code> di dalam file agar permanen.
+                    </p>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                <button onclick="toggleSetupGuideModal()" class="px-5 py-2 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-bold cursor-pointer">
+                    Selesai & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 6. MODAL REKAP NILAI DARI GOOGLE SPREADSHEET ==================== -->
+    <div id="recap-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="table-2" class="w-5 h-5 text-emerald-400"></i>
+                    <div>
+                        <h3 class="font-bold text-base">Rekap Hasil Pengerjaan Siswa (Google Spreadsheet)</h3>
+                        <p class="text-xs text-slate-300">Data nilai peserta yang tersimpan di Spreadsheet guru</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="fetchRecapFromSpreadsheet()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Segarkan</span>
+                    </button>
+                    <button onclick="closeRecapModal()" class="p-1.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="recap-content" class="p-6 overflow-y-auto flex-grow">
+                <!-- Tabel rekap nilai di-render via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & BANK SOAL INFORMATIKA KELAS VIII ==================== -->
+    <script>
+        // ==================== KONFIGURASI GOOGLE SPREADSHEET WEB APP ====================
+        // Anda dapat mengisi URL Web App langsung di sini sebelum upload ke GitHub,
+        // atau mengaturnya melalui tombol "Setup Spreadsheet" di aplikasi.
+        const DEFAULT_SCRIPT_URL = "";
+
+        function getActiveScriptUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramUrl = urlParams.get('api');
+            if (paramUrl && paramUrl.startsWith('https://script.google.com/')) {
+                localStorage.setItem('cbt_google_script_url', paramUrl);
+                return paramUrl;
+            }
+            const savedUrl = localStorage.getItem('cbt_google_script_url');
+            if (savedUrl && savedUrl.startsWith('https://script.google.com/')) {
+                return savedUrl;
+            }
+            return DEFAULT_SCRIPT_URL;
+        }
+
+        // 1. ASET DIAGRAM SVG UNTUK SOAL BERGAMBAR (NOMOR 15, 16, 17)
+        const svgAssets = {
+            gambar1: `
+                <div class="space-y-2">
+                    <div class="rounded-xl overflow-hidden border border-slate-300 shadow-sm bg-white">
+                        <svg viewBox="0 0 640 340" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Sidebar Kiri Biru -->
+                            <rect x="0" y="0" width="155" height="340" fill="#18389c"/>
+                            <!-- Tombol Back -->
+                            <circle cx="38" cy="32" r="14" fill="none" stroke="#ffffff" stroke-width="2"/>
+                            <path d="M43 32 H33 M36 28 L32 32 L36 36" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            
+                            <!-- Menu Items -->
+                            <g font-family="Inter, sans-serif" font-size="14" fill="#ffffff">
+                                <text x="24" y="72">Home</text>
+                                <text x="24" y="102">New</text>
+                                <text x="24" y="132">Open</text>
+                                <text x="24" y="162">Info</text>
+                                <text x="24" y="192">Save</text>
+                                <text x="24" y="222">Save As</text>
+                                <!-- Highlighted Print Menu -->
+                                <rect x="2" y="233" width="151" height="28" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+                                <text x="24" y="252" font-weight="700">Print</text>
+                                <text x="24" y="282">Share</text>
+                                <text x="24" y="312">Export</text>
+                            </g>
+
+                            <!-- Panel Kanan Putih -->
+                            <rect x="155" y="0" width="485" height="340" fill="#ffffff"/>
+                            <text x="180" y="42" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Aplikasi Pengolah Kata — Menu File</text>
+                            <text x="180" y="72" font-family="Inter, sans-serif" font-size="14" fill="#475569">New (Buat Dokumen Baru)</text>
+
+                            <!-- Template Cards -->
+                            <g transform="translate(180, 88)">
+                                <rect x="0" y="0" width="125" height="90" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                                <line x1="18" y1="22" x2="107" y2="22" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="18" y1="36" x2="107" y2="36" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="18" y1="50" x2="107" y2="50" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="18" y1="64" x2="107" y2="64" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="62" y="110" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">Blank document</text>
+                            </g>
+
+                            <g transform="translate(325, 88)">
+                                <rect x="0" y="0" width="125" height="90" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1.5"/>
+                                <line x1="18" y1="22" x2="107" y2="22" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="18" y1="36" x2="107" y2="36" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="18" y1="50" x2="107" y2="50" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="18" y1="64" x2="107" y2="64" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="62" y="110" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">Laporan Siswa</text>
+                            </g>
+
+                            <g transform="translate(470, 88)">
+                                <rect x="0" y="0" width="125" height="90" fill="#f0fdf4" stroke="#cbd5e1" stroke-width="1.5"/>
+                                <line x1="18" y1="22" x2="107" y2="22" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="18" y1="36" x2="107" y2="36" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="18" y1="50" x2="107" y2="50" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="18" y1="64" x2="107" y2="64" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="62" y="110" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">Surat Resmi</text>
+                            </g>
+
+                            <!-- Recent Section -->
+                            <text x="180" y="235" font-family="Inter, sans-serif" font-size="14" fill="#475569">Recent (Dokumen Terakhir)</text>
+                            <line x1="180" y1="245" x2="600" y2="245" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                            <rect x="182" y="260" width="16" height="18" rx="2" fill="#2563eb"/>
+                            <text x="190" y="273" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">W</text>
+                            <text x="208" y="274" font-family="Inter, sans-serif" font-size="13" fill="#1e293b">Tugas_Informatika_Kelas8.docx</text>
+
+                            <rect x="182" y="288" width="16" height="18" rx="2" fill="#2563eb"/>
+                            <text x="190" y="301" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">W</text>
+                            <text x="208" y="302" font-family="Inter, sans-serif" font-size="13" fill="#1e293b">Catatan_Bab3_Aplikasi.docx</text>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-center font-semibold text-slate-500">Gambar 1. Tampilan menu pengelolaan file pada aplikasi pengolah kata</p>
+                </div>
+            `,
+            gambar2: `
+                <div class="space-y-2">
+                    <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-white p-3">
+                        <svg viewBox="0 0 600 260" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Card 1: .DOCX -->
+                            <g transform="translate(20, 15)">
+                                <rect x="0" y="0" width="160" height="200" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+                                <path d="M55 30 H92 L110 48 V110 H55 Z" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+                                <line x1="67" y1="62" x2="98" y2="62" stroke="#2563eb" stroke-width="2.5"/>
+                                <line x1="67" y1="76" x2="98" y2="76" stroke="#2563eb" stroke-width="2.5"/>
+                                <line x1="67" y1="90" x2="98" y2="90" stroke="#2563eb" stroke-width="2.5"/>
+                                <rect x="24" y="132" width="112" height="38" rx="6" fill="#2563eb"/>
+                                <text x="80" y="156" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">.DOCX</text>
+                                <text x="80" y="226" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">Gambar (1)</text>
+                            </g>
+
+                            <!-- Card 2: .XLSX -->
+                            <g transform="translate(220, 15)">
+                                <rect x="0" y="0" width="160" height="200" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+                                <path d="M55 30 H92 L110 48 V110 H55 Z" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linejoin="round"/>
+                                <line x1="67" y1="62" x2="98" y2="62" stroke="#16a34a" stroke-width="2.5"/>
+                                <line x1="67" y1="76" x2="98" y2="76" stroke="#16a34a" stroke-width="2.5"/>
+                                <line x1="67" y1="90" x2="98" y2="90" stroke="#16a34a" stroke-width="2.5"/>
+                                <rect x="24" y="132" width="112" height="38" rx="6" fill="#16a34a"/>
+                                <text x="80" y="156" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">.XLSX</text>
+                                <text x="80" y="226" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">Gambar (2)</text>
+                            </g>
+
+                            <!-- Card 3: .PPTX -->
+                            <g transform="translate(420, 15)">
+                                <rect x="0" y="0" width="160" height="200" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+                                <path d="M55 30 H92 L110 48 V110 H55 Z" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linejoin="round"/>
+                                <line x1="67" y1="62" x2="98" y2="62" stroke="#ea580c" stroke-width="2.5"/>
+                                <line x1="67" y1="76" x2="98" y2="76" stroke="#ea580c" stroke-width="2.5"/>
+                                <line x1="67" y1="90" x2="98" y2="90" stroke="#ea580c" stroke-width="2.5"/>
+                                <rect x="24" y="132" width="112" height="38" rx="6" fill="#ea580c"/>
+                                <text x="80" y="156" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">.PPTX</text>
+                                <text x="80" y="226" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">Gambar (3)</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-center font-semibold text-slate-500">Gambar 2. Tiga jenis ekstensi file aplikasi perkantoran</p>
+                </div>
+            `,
+            gambar3: `
+                <div class="space-y-2">
+                    <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-white p-3">
+                        <svg viewBox="0 0 640 340" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Outer Page Frame -->
+                            <rect x="20" y="15" width="275" height="310" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                            
+                            <!-- Header Box -->
+                            <rect x="36" y="30" width="243" height="42" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+                            <text x="157" y="55" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1d4ed8" text-anchor="middle">Judul Bab — Informatika Kelas VIII</text>
+
+                            <!-- Body Content Box -->
+                            <rect x="36" y="84" width="243" height="175" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <text x="48" y="108" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Perangkat Lunak Aplikasi</text>
+                            <line x1="48" y1="128" x2="262" y2="128" stroke="#64748b" stroke-width="2"/>
+                            <line x1="48" y1="146" x2="262" y2="146" stroke="#64748b" stroke-width="2"/>
+                            <line x1="48" y1="164" x2="262" y2="164" stroke="#64748b" stroke-width="2"/>
+                            <line x1="48" y1="182" x2="262" y2="182" stroke="#64748b" stroke-width="2"/>
+                            <line x1="48" y1="200" x2="262" y2="200" stroke="#64748b" stroke-width="2"/>
+                            <line x1="48" y1="218" x2="262" y2="218" stroke="#64748b" stroke-width="2"/>
+                            <line x1="48" y1="236" x2="185" y2="236" stroke="#64748b" stroke-width="2"/>
+
+                            <!-- Footer Box -->
+                            <rect x="36" y="270" width="243" height="42" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+                            <text x="157" y="295" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle">Halaman 1</text>
+
+                            <!-- Callout 1 -->
+                            <path d="M350 51 H305 M312 46 L305 51 L312 56" stroke="#2563eb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="355" y="25" width="265" height="52" rx="6" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+                            <text x="370" y="46" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">Nomor 1</text>
+                            <text x="370" y="65" font-family="Inter, sans-serif" font-size="12" fill="#334155">Bagian atas halaman (berulang)</text>
+
+                            <!-- Callout 2 -->
+                            <path d="M350 172 H305 M312 167 L305 172 L312 177" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="355" y="146" width="265" height="52" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                            <text x="370" y="167" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Nomor 2</text>
+                            <text x="370" y="186" font-family="Inter, sans-serif" font-size="12" fill="#334155">Isi teks utama (kumpulan paragraf)</text>
+
+                            <!-- Callout 3 -->
+                            <path d="M350 291 H305 M312 286 L305 291 L312 296" stroke="#b45309" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="355" y="265" width="265" height="52" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+                            <text x="370" y="286" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#b45309">Nomor 3</text>
+                            <text x="370" y="305" font-family="Inter, sans-serif" font-size="12" fill="#334155">Bagian bawah (nomor halaman)</text>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-center font-semibold text-slate-500">Gambar 3. Bagian-bagian objek halaman (Page) pada dokumen pengolah kata</p>
+                </div>
+            `
+        };
+
+        // 2. SUMBER DATA SOAL INFORMATIKA KELAS VIII (25 BUTIR SOAL)
+        const soalData = [
+          // BAGIAN A: PILIHAN GANDA (1 - 10)
+          {
+            "nomorSoal": 1,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Dalam sistem komputer, perangkat lunak (software) terbagi menjadi perangkat lunak sistem dan perangkat lunak aplikasi yang membantu pengguna menyelesaikan berbagai pekerjaan sehari-hari.",
+            "pertanyaan": "Program komputer yang dirancang untuk melakukan tugas tertentu yang berkaitan dengan pengoperasian komputer itu sendiri dan digunakan oleh pengguna disebut ....",
+            "pilihan": {
+              "A": "perangkat keras komputer",
+              "B": "perangkat lunak aplikasi",
+              "C": "jaringan internet",
+              "D": "kabel penghubung"
+            },
+            "kunciJawaban": "B",
+            "pembahasan": "Perangkat lunak aplikasi adalah program komputer yang dirancang khusus untuk melakukan tugas-tugas tertentu sesuai kebutuhan pengguna (seperti mengolah kata, angka, atau presentasi).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 2,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Sebuah perangkat lunak melewati berbagai tahapan mulai dari perancangan, penulisan kode program, pengujian, hingga akhirnya siap digunakan oleh masyarakat umum atau pelajar.",
+            "pertanyaan": "Pengguna yang memakai atau mengoperasikan perangkat lunak aplikasi secara langsung dalam kehidupan sehari-hari biasanya disebut dengan istilah ....",
+            "pilihan": {
+              "A": "programmer",
+              "B": "developer",
+              "C": "end-user",
+              "D": "teknisi"
+            },
+            "kunciJawaban": "C",
+            "pembahasan": "Pengguna akhir yang memakai atau mengoperasikan perangkat lunak aplikasi secara langsung disebut end-user, sedangkan pembuat program disebut programmer atau developer.",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 3,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Aplikasi perkantoran (office suite) umumnya memiliki tiga jenis aplikasi utama yang disesuaikan dengan karakteristik objek yang dikelolanya.",
+            "pertanyaan": "Aplikasi yang fungsi utamanya digunakan untuk mengelola dokumen yang sebagian besar terdiri atas teks, paragraf, kata, dan tanda baca dalam halaman adalah ....",
+            "pilihan": {
+              "A": "aplikasi pengolah kata",
+              "B": "aplikasi pengolah lembar kerja",
+              "C": "aplikasi presentasi",
+              "D": "aplikasi pemutar video"
+            },
+            "kunciJawaban": "A",
+            "pembahasan": "Aplikasi pengolah kata (word processor) seperti Microsoft Word atau LibreOffice Writer digunakan untuk mengelola dokumen berbasis teks, kata, dan paragraf dalam halaman.",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 4,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Setiap jenis aplikasi perkantoran mengelola objek utama yang berbeda. Pada aplikasi pengolah angka/lembar kerja, data disusun dalam bentuk tabel berisi baris dan kolom.",
+            "pertanyaan": "Objek utama yang dikelola pada aplikasi pengolah lembar kerja berupa sekumpulan lembar kerja yang disebut ....",
+            "pilihan": {
+              "A": "slides",
+              "B": "worksheet",
+              "C": "browser",
+              "D": "flowchart"
+            },
+            "kunciJawaban": "B",
+            "pembahasan": "Aplikasi pengolah lembar kerja (spreadsheet) mengelola objek utama berupa sekumpulan lembar kerja atau worksheet yang terdiri atas sel-sel (baris dan kolom).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 5,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Saat menyimpan dokumen hasil pekerjaan dari sebuah aplikasi komputer, sistem akan memberikan ekstensi file tertentu sebagai identitas jenis berkas tersebut.",
+            "pertanyaan": "Berikut ini yang merupakan format ekstensi file hasil penyimpanan dari aplikasi bahan presentasi (slides) adalah ....",
+            "pilihan": {
+              "A": ".docx dan .rtf",
+              "B": ".xlsx dan .csv",
+              "C": ".pptx dan .odp",
+              "D": ".png dan .jpeg"
+            },
+            "kunciJawaban": "C",
+            "pembahasan": "Ekstensi file standar untuk aplikasi bahan presentasi meliputi .ppt, .pptx (PowerPoint), dan .odp (OpenDocument Presentation).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 6,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Mudah",
+            "stimulus": "Sering kali dokumen pengolah kata yang dibuka di komputer atau ponsel lain mengalami pergeseran tata letak akibat perbedaan jenis huruf (font) atau versi aplikasi.",
+            "pertanyaan": "Rani membuat laporan tugas sekolah menggunakan aplikasi pengolah kata (.docx). Agar dokumen tersebut mudah dibaca di perangkat apa pun tanpa khawatir format dan tata letaknya berubah, Rani sebaiknya menyimpan dokumen tersebut ke format ....",
+            "pilihan": {
+              "A": ".txt",
+              "B": ".svg",
+              "C": ".PDF",
+              "D": ".bmp"
+            },
+            "kunciJawaban": "C",
+            "pembahasan": "Format .PDF (Portable Document Format) bersifat portabel dan mengunci tata letak, jenis huruf, serta gambar sehingga tampilannya konsisten di perangkat mana pun.",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 7,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Dalam mempelajari perangkat lunak aplikasi, kita sering mengenal istilah fitur aplikasi yang menunjukkan kemampuan atau fasilitas yang disediakan oleh aplikasi tersebut.",
+            "pertanyaan": "Istilah 'fitur' pada aplikasi berasal dari kata bahasa Inggris 'feature' yang memiliki arti ....",
+            "pilihan": {
+              "A": "layar",
+              "B": "ciri",
+              "C": "salin",
+              "D": "gambar"
+            },
+            "kunciJawaban": "B",
+            "pembahasan": "Kata 'fitur' merupakan serapan dari kata bahasa Inggris 'feature' yang berarti ciri, karakteristik khusus, atau kemampuan yang dimiliki oleh suatu aplikasi.",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 8,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Mudah",
+            "stimulus": "Antarmuka pengguna (User Interface) merupakan jembatan komunikasi antara manusia dengan sistem komputer agar perintah dapat dijalankan dengan mudah.",
+            "pertanyaan": "Sebagian besar aplikasi perkantoran saat ini berbasis GUI (Graphical User Interface), yang artinya pengguna berinteraksi dengan aplikasi melalui ....",
+            "pilihan": {
+              "A": "baris perintah teks saja tanpa gambar",
+              "B": "jendela (windows), tombol, menu, dan ikon grafis",
+              "C": "suara tanpa tampilan layar monitor",
+              "D": "kabel jaringan dan kartu memori"
+            },
+            "kunciJawaban": "B",
+            "pembahasan": "GUI (Graphical User Interface) adalah antarmuka pengguna grafis yang memungkinkan interaksi melalui elemen visual seperti jendela (windows), tombol, menu, dan ikon.",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 9,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Penggunaan tombol pintasan (shortcut) pada papan kunci dapat mempercepat pekerjaan pengguna saat menyunting dokumen tanpa harus selalu menggerakkan tetikus (mouse).",
+            "pertanyaan": "Tombol kombinasi pada papan kunci (keyboard) yang digunakan untuk menjalankan perintah menyalin (Copy) teks atau objek adalah ....",
+            "pilihan": {
+              "A": "[Ctrl-V]",
+              "B": "[Ctrl-X]",
+              "C": "[Ctrl-C]",
+              "D": "[Ctrl-P]"
+            },
+            "kunciJawaban": "C",
+            "pembahasan": "Kombinasi tombol [Ctrl-C] digunakan untuk menyalin (Copy), [Ctrl-X] untuk memotong (Cut), [Ctrl-V] untuk menempelkan (Paste), dan [Ctrl-P] untuk mencetak (Print).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 10,
+            "bagian": "Bagian A • Pilihan Ganda",
+            "tipeSoal": "Pilihan Ganda",
+            "levelKognitif": "Mudah",
+            "stimulus": "Ketika pengguna menyalin atau memotong suatu objek di dalam aplikasi, sistem komputer memerlukan ruang memori sementara sebelum objek tersebut ditempelkan ke lokasi baru.",
+            "pertanyaan": "Ketika kita melakukan perintah Cut atau Copy, teks atau objek yang dipotong/disalin akan disimpan sementara di tempat penyimpanan khusus yang disebut ....",
+            "pilihan": {
+              "A": "harddisk",
+              "B": "clipboard (buffer)",
+              "C": "printer",
+              "D": "scanner"
+            },
+            "kunciJawaban": "B",
+            "pembahasan": "Hasil perintah Cut atau Copy disimpan sementara di dalam ruang penyimpanan memori khusus pada sistem operasi yang disebut clipboard (buffer).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+
+          // BAGIAN B: PILIHAN GANDA KOMPLEKS (11 - 14)
+          {
+            "nomorSoal": 11,
+            "bagian": "Bagian B • Pilihan Ganda Kompleks",
+            "tipeSoal": "Pilihan Ganda Kompleks",
+            "levelKognitif": "Mudah",
+            "stimulus": "Selain dokumen teks dan lembar kerja, aplikasi komputer juga mengelola berkas gambar yang direpresentasikan dalam bentuk piksel (bitmap) maupun kurva matematis (vektor).",
+            "pertanyaan": "Berdasarkan materi objek aplikasi dan format berkas, manakah yang termasuk format ekstensi file gambar? (Pilih 2 jawaban benar)",
+            "pilihan": {
+              "A": ".png (gambar dengan representasi bitmap)",
+              "B": ".docx (dokumen pengolah kata)",
+              "C": ".svg (gambar dengan representasi vektor)",
+              "D": ".xlsx (dokumen lembar kerja)"
+            },
+            "kunciJawaban": "A, C",
+            "pembahasan": ".png (Portable Network Graphics) adalah format gambar bitmap dan .svg (Scalable Vector Graphics) adalah format gambar vektor. Sementara .docx dan .xlsx adalah dokumen perkantoran.",
+            "kriteriaPenskoran": "Skor 4 jika memilih semua jawaban benar dengan tepat; skor 2 jika menjawab sebagian benar tanpa pilihan salah."
+          },
+          {
+            "nomorSoal": 12,
+            "bagian": "Bagian B • Pilihan Ganda Kompleks",
+            "tipeSoal": "Pilihan Ganda Kompleks",
+            "levelKognitif": "Mudah",
+            "stimulus": "Aplikasi perkantoran modern dirancang fleksibel sehingga satu fungsi perintah yang sama dapat diakses melalui beberapa jalur antarmuka yang berbeda.",
+            "pertanyaan": "Satu layanan yang sama pada aplikasi perkantoran dapat diakses dengan berbagai cara. Manakah cara yang dapat dilakukan untuk menjalankan perintah 'Copy'? (Pilih 3 jawaban benar)",
+            "pilihan": {
+              "A": "Menekan tombol papan kunci [Ctrl-C]",
+              "B": "Melakukan klik kanan pada mouse lalu memilih menu Copy",
+              "C": "Memilih menu Copy yang menjadi bagian dari menu Edit",
+              "D": "Menekan tombol [PrtScr] pada papan kunci"
+            },
+            "kunciJawaban": "A, B, C",
+            "pembahasan": "Perintah Copy dapat dijalankan melalui pintasan keyboard [Ctrl-C], klik kanan mouse -> Copy, maupun melalui menu Edit -> Copy. Tombol [PrtScr] berfungsi untuk menangkap layar.",
+            "kriteriaPenskoran": "Skor 4 jika memilih semua jawaban benar dengan tepat; skor 2 jika menjawab sebagian benar tanpa pilihan salah."
+          },
+          {
+            "nomorSoal": 13,
+            "bagian": "Bagian B • Pilihan Ganda Kompleks",
+            "tipeSoal": "Pilihan Ganda Kompleks",
+            "levelKognitif": "Mudah",
+            "stimulus": "Dalam aplikasi pengolah kata, dokumen tersusun atas hierarki objek mulai dari karakter (character), kata (word), paragraf (paragraph), hingga halaman (page).",
+            "pertanyaan": "Pada objek Page (Halaman) di aplikasi pengolah kata, ciri pengaturan yang dapat diatur oleh pengguna meliputi .... (Pilih 3 jawaban benar)",
+            "pilihan": {
+              "A": "Page Margin (batas halaman)",
+              "B": "Page Orientation (orientasi halaman Landscape atau Portrait)",
+              "C": "Paper/Page Size (ukuran kertas/halaman)",
+              "D": "Table Properties (properti baris dan kolom tabel)"
+            },
+            "kunciJawaban": "A, B, C",
+            "pembahasan": "Ciri pengaturan pada objek halaman (Page) mencakup Page Margin (batas tepi), Page Orientation (Portrait/Landscape), dan Paper/Page Size (ukuran kertas). Table Properties merupakan properti objek tabel.",
+            "kriteriaPenskoran": "Skor 4 jika memilih semua jawaban benar dengan tepat; skor 2 jika menjawab sebagian benar tanpa pilihan salah."
+          },
+          {
+            "nomorSoal": 14,
+            "bagian": "Bagian B • Pilihan Ganda Kompleks",
+            "tipeSoal": "Pilihan Ganda Kompleks",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Menu File pada aplikasi pengolah kata menyediakan sekumpulan layanan dasar untuk mengelola siklus hidup dokumen sebagai berkas komputer.",
+            "pertanyaan": "Layanan dasar yang pasti tersedia pada menu File untuk mengelola objek utama dokumen di aplikasi pengolah kata antara lain .... (Pilih 3 jawaban benar)",
+            "pilihan": {
+              "A": "Open (membuka file dokumen)",
+              "B": "Save (menyimpan file dokumen)",
+              "C": "Print (mencetak file dokumen)",
+              "D": "Crop (memotong gambar tangkapan layar)"
+            },
+            "kunciJawaban": "A, B, C",
+            "pembahasan": "Layanan utama pada menu File meliputi New, Open, Save, Save As, Close, dan Print. Sedangkan Crop adalah fitur penyuntingan objek gambar.",
+            "kriteriaPenskoran": "Skor 4 jika memilih semua jawaban benar dengan tepat; skor 2 jika menjawab sebagian benar tanpa pilihan salah."
+          },
+
+          // BAGIAN C: SOAL BERGAMBAR (15 - 17)
+          {
+            "nomorSoal": 15,
+            "bagian": "Bagian C • Soal Bergambar",
+            "tipeSoal": "Soal Bergambar",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": svgAssets.gambar1,
+            "pertanyaan": "Perhatikan gambar tampilan menu pengelolaan file pada aplikasi pengolah kata berikut! Menu yang berfungsi untuk mencetak dokumen ke kertas ditunjukkan oleh pilihan menu ....",
+            "pilihan": {
+              "A": "Open",
+              "B": "Save As",
+              "C": "Print",
+              "D": "Close"
+            },
+            "kunciJawaban": "C",
+            "pembahasan": "Pada Gambar 1, daftar menu di panel sebelah kiri menunjukkan pilihan Print (yang disorot biru) untuk mencetak dokumen ke media kertas.",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 16,
+            "bagian": "Bagian C • Soal Bergambar",
+            "tipeSoal": "Soal Bergambar",
+            "levelKognitif": "Mudah",
+            "stimulus": svgAssets.gambar2,
+            "pertanyaan": "Perhatikan gambar tiga ikon ekstensi berkas (file) di bawah ini! Berdasarkan gambar tersebut, ekstensi file yang merupakan hasil penyimpanan dari aplikasi pengolah lembar kerja (worksheet) ditunjukkan oleh ....",
+            "pilihan": {
+              "A": "Gambar (1)",
+              "B": "Gambar (2)",
+              "C": "Gambar (3)",
+              "D": "Gambar (1) dan (3)"
+            },
+            "kunciJawaban": "B",
+            "pembahasan": "Pada Gambar 2, Gambar (1) adalah .DOCX (pengolah kata), Gambar (2) adalah .XLSX (pengolah lembar kerja/worksheet), dan Gambar (3) adalah .PPTX (aplikasi presentasi).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+          {
+            "nomorSoal": 17,
+            "bagian": "Bagian C • Soal Bergambar",
+            "tipeSoal": "Soal Bergambar",
+            "levelKognitif": "Mudah",
+            "stimulus": svgAssets.gambar3,
+            "pertanyaan": "Perhatikan gambar bagian-bagian objek halaman (Page) pada aplikasi pengolah kata berikut! Bagian yang ditunjukkan oleh Nomor 3 (bagian bawah halaman yang jika diisi nomor halaman akan diulang di setiap halaman) disebut ....",
+            "pilihan": {
+              "A": "Page - Header",
+              "B": "Page - Footer",
+              "C": "Paragraph",
+              "D": "Word / token"
+            },
+            "kunciJawaban": "B",
+            "pembahasan": "Pada Gambar 3, Nomor 1 adalah Page - Header (bagian atas halaman), Nomor 2 adalah isi teks utama (Paragraph), dan Nomor 3 adalah Page - Footer (bagian bawah halaman).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban benar, skor 0 untuk jawaban salah."
+          },
+
+          // BAGIAN D: BENAR - SALAH (18 - 21)
+          {
+            "nomorSoal": 18,
+            "bagian": "Bagian D • Benar - Salah",
+            "tipeSoal": "Benar - Salah",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Dokumen yang sedang dikerjakan pengguna pada layar aplikasi berada di memori kerja sementara (RAM) sebelum disimpan ke media penyimpanan permanen.",
+            "pertanyaan": "Objek utama aplikasi yang sedang diolah pada jendela aplikasi bersifat sementara dan akan hilang apabila pengguna keluar dari aplikasi tanpa menyimpannya (save) terlebih dahulu.",
+            "pilihan": {
+              "A": "BENAR",
+              "B": "SALAH"
+            },
+            "kunciJawaban": "A",
+            "pembahasan": "Pernyataan tersebut BENAR. Selama belum disimpan (Save) ke media penyimpanan permanen, perubahan pada jendela aplikasi hanya berada di memori sementara dan akan hilang jika aplikasi ditutup.",
+            "kriteriaPenskoran": "Skor 4 jika menjawab BENAR, skor 0 jika menjawab SALAH."
+          },
+          {
+            "nomorSoal": 19,
+            "bagian": "Bagian D • Benar - Salah",
+            "tipeSoal": "Benar - Salah",
+            "levelKognitif": "Mudah",
+            "stimulus": "Dalam penyuntingan dokumen, terdapat perbedaan mendasar antara fungsi perintah Copy (Salin) dan Cut (Potong) terhadap keberadaan objek asli.",
+            "pertanyaan": "Perintah Cut (Potong) berfungsi menyalin teks yang dipilih ke clipboard tanpa menghapus teks asli dari posisi semula.",
+            "pilihan": {
+              "A": "BENAR",
+              "B": "SALAH"
+            },
+            "kunciJawaban": "B",
+            "pembahasan": "Pernyataan tersebut SALAH. Perintah Cut memindahkan/menghapus teks dari posisi semula ke clipboard, sedangkan perintah yang menyalin tanpa menghapus teks asli adalah Copy.",
+            "kriteriaPenskoran": "Skor 4 jika menjawab SALAH, skor 0 jika menjawab BENAR."
+          },
+          {
+            "nomorSoal": 20,
+            "bagian": "Bagian D • Benar - Salah",
+            "tipeSoal": "Benar - Salah",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Sistem operasi Windows menyediakan fitur bawaan melalui tombol khusus pada papan kunci (keyboard) untuk mendokumentasikan tampilan layar monitor.",
+            "pertanyaan": "Pada sistem operasi Windows, tombol [PrtScr] (Print Screen) pada papan kunci dapat digunakan untuk menangkap tampilan gambar layar (screen shot).",
+            "pilihan": {
+              "A": "BENAR",
+              "B": "SALAH"
+            },
+            "kunciJawaban": "A",
+            "pembahasan": "Pernyataan tersebut BENAR. Menekan tombol [PrtScr] (Print Screen) pada Windows akan menangkap tampilan layar monitor dan menyimpannya ke clipboard.",
+            "kriteriaPenskoran": "Skor 4 jika menjawab BENAR, skor 0 jika menjawab SALAH."
+          },
+          {
+            "nomorSoal": 21,
+            "bagian": "Bagian D • Benar - Salah",
+            "tipeSoal": "Benar - Salah",
+            "levelKognitif": "Mudah",
+            "stimulus": "Selain mengelola teks, aplikasi pengolah kata juga dilengkapi fasilitas ilustrasi grafis sederhana untuk memperjelas penyajian informasi dalam dokumen.",
+            "pertanyaan": "Pada aplikasi pengolah kata, fitur Shape digunakan untuk menggambar berbagai bentuk seperti garis (lines), persegi (rectangle), diagram alir (flowchart), dan bintang.",
+            "pilihan": {
+              "A": "BENAR",
+              "B": "SALAH"
+            },
+            "kunciJawaban": "A",
+            "pembahasan": "Pernyataan tersebut BENAR. Fitur Shape menyediakan beragam bentuk geometris siap pakai mulai dari garis, persegi, panah, diagram alir (flowchart), hingga bintang.",
+            "kriteriaPenskoran": "Skor 4 jika menjawab BENAR, skor 0 jika menjawab SALAH."
+          },
+
+          // BAGIAN E: ISIAN SINGKAT (22 - 25)
+          {
+            "nomorSoal": 22,
+            "bagian": "Bagian E • Isian Singkat",
+            "tipeSoal": "Isian Singkat",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Setelah menjalankan perintah Cut atau Copy, pengguna perlu menempatkan objek yang tersimpan di clipboard ke lokasi atau dokumen yang dituju.",
+            "pertanyaan": "Perintah pada aplikasi komputer yang digunakan untuk menempelkan teks atau objek dari clipboard menuju ke dokumen tujuan disebut ....",
+            "pilihan": {},
+            "kunciJawaban": "Paste",
+            "acceptedAnswers": ["paste", "tempel", "lekatkan", "paste (tempel)", "paste (tempel / lekatkan)"],
+            "pembahasan": "Perintah untuk menempelkan objek atau teks dari clipboard menuju dokumen tujuan adalah Paste (Tempel / Lekatkan), yang memiliki pintasan [Ctrl-V].",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban tepat ('Paste' / 'Tempel' / 'Lekatkan'), skor 0 untuk jawaban lainnya."
+          },
+          {
+            "nomorSoal": 23,
+            "bagian": "Bagian E • Isian Singkat",
+            "tipeSoal": "Isian Singkat",
+            "levelKognitif": "Sangat Mudah",
+            "stimulus": "Dalam kegiatan presentasi di kelas atau rapat, penyaji menampilkan poin-poin materi dalam lembaran layar yang tersusun secara berurutan.",
+            "pertanyaan": "Aplikasi pengolah bahan presentasi digunakan untuk mengelola sekumpulan halaman presentasi yang disebut ....",
+            "pilihan": {},
+            "kunciJawaban": "Slides",
+            "acceptedAnswers": ["slides", "slide", "salindia", "slides (salindia)"],
+            "pembahasan": "Aplikasi pengolah bahan presentasi mengelola sekumpulan halaman presentasi yang disebut slides (salindia).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban tepat ('Slides' / 'Slide' / 'Salindia'), skor 0 untuk jawaban lainnya."
+          },
+          {
+            "nomorSoal": 24,
+            "bagian": "Bagian E • Isian Singkat",
+            "tipeSoal": "Isian Singkat",
+            "levelKognitif": "Mudah",
+            "stimulus": "Objek terkecil dalam dokumen pengolah kata adalah karakter (character) yang dapat diberikan berbagai efek penekanan visual pada tulisannya.",
+            "pertanyaan": "Pada aplikasi pengolah kata, efek huruf pada objek Character terdiri atas huruf tebal (bold), huruf miring (italic), dan huruf bergaris bawah yang disebut ....",
+            "pilihan": {},
+            "kunciJawaban": "Underscore",
+            "acceptedAnswers": ["underscore", "underline", "underscore (underline)"],
+            "pembahasan": "Efek huruf bergaris bawah pada objek karakter disebut underscore atau underline (pintasan [Ctrl-U]).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban tepat ('Underscore' atau 'Underline'), skor 0 untuk jawaban lainnya."
+          },
+          {
+            "nomorSoal": 25,
+            "bagian": "Bagian E • Isian Singkat",
+            "tipeSoal": "Isian Singkat",
+            "levelKognitif": "Mudah",
+            "stimulus": "Untuk menyajikan data terstruktur secara rapi di dalam dokumen pengolah kata, pengguna dapat menyisipkan objek kotak-kotak yang tersusun secara horizontal dan vertikal.",
+            "pertanyaan": "Kumpulan sel yang terdiri atas baris (row) dan kolom (column) pada aplikasi pengolah kata merupakan objek lain yang disebut ....",
+            "pilihan": {},
+            "kunciJawaban": "Table",
+            "acceptedAnswers": ["table", "tabel", "table (tabel)"],
+            "pembahasan": "Kumpulan sel yang tersusun atas baris (row) dan kolom (column) disebut Table (Tabel).",
+            "kriteriaPenskoran": "Skor 4 untuk jawaban tepat ('Table' atau 'Tabel'), skor 0 untuk jawaban lainnya."
+          }
+        ];
+
+        // 3. STATE APLIKASI
+        const TOTAL_TIME_SECONDS = 90 * 60; // 90 menit
+        let state = {
+            studentName: '',
+            studentClass: '',
+            currentIndex: 0,
+            answers: Array(soalData.length).fill(null),
+            doubts: Array(soalData.length).fill(false),
+            timeLeft: TOTAL_TIME_SECONDS,
+            timerInterval: null,
+            fontSizeClass: 'text-base',
+            isSubmitted: false
+        };
+
+        // Inisialisasi ikon saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateConnectionBadge();
+        });
+
+        function updateConnectionBadge() {
+            const activeUrl = getActiveScriptUrl();
+            const badge = document.getElementById('login-sync-badge');
+            if (!badge) return;
+            if (activeUrl) {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span class="text-emerald-700 font-semibold">Terhubung ke Google Spreadsheet</span>`;
+            } else {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> <span>Spreadsheet belum dihubungkan</span>`;
+            }
+        }
+
+        // 4. LOGIKA LOGIN & MEMULAI UJIAN
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value;
+            const errorBox = document.getElementById('login-error');
+
+            if (!nameInput || !classInput) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+            state.studentName = nameInput;
+            state.studentClass = classInput;
+
+            // Update Header Ujian
+            document.getElementById('header-student-name').textContent = state.studentName;
+            document.getElementById('header-student-class').textContent = `Kelas ${state.studentClass}`;
+
+            // Transisi Layar
+            document.getElementById('login-screen').classList.add('hidden');
+            const examScreen = document.getElementById('exam-screen');
+            examScreen.classList.remove('hidden');
+            examScreen.classList.add('flex');
+
+            // Render Soal Pertama & Mulai Timer
+            renderQuestionGrid();
+            loadQuestion(0);
+            startTimer();
+        });
+
+        // 5. TIMER COUNTDOWN REAL-TIME
+        function startTimer() {
+            updateTimerDisplay();
+            state.timerInterval = setInterval(() => {
+                state.timeLeft--;
+                updateTimerDisplay();
+
+                if (state.timeLeft <= 0) {
+                    clearInterval(state.timerInterval);
+                    submitExam(true); // Auto-submit saat waktu habis
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const hrs = Math.floor(state.timeLeft / 3600);
+            const mins = Math.floor((state.timeLeft % 3600) / 60);
+            const secs = state.timeLeft % 60;
+
+            const formatted = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const displayEl = document.getElementById('timer-display');
+            const boxEl = document.getElementById('timer-box');
+
+            displayEl.textContent = formatted;
+
+            if (state.timeLeft <= 300) {
+                displayEl.classList.remove('text-emerald-400');
+                displayEl.classList.add('text-rose-400', 'animate-pulse');
+                boxEl.classList.replace('border-slate-700', 'border-rose-500/60');
+            }
+        }
+
+        // 6. RENDER SOAL & NAVIGASI
+        function loadQuestion(index) {
+            state.currentIndex = index;
+            const q = soalData[index];
+
+            // Update Info Sub-Header
+            document.getElementById('current-q-num').textContent = q.nomorSoal;
+            document.getElementById('current-q-type').textContent = q.bagian;
+            document.getElementById('current-q-level').textContent = `Level: ${q.levelKognitif}`;
+
+            // Update Instruksi Tipe Soal & Panel Stimulus
+            const hintEl = document.getElementById('instruction-hint');
+            const panelTitleEl = document.getElementById('stimulus-panel-title');
+            if (q.tipeSoal === 'Pilihan Ganda') {
+                hintEl.textContent = 'Pilih satu jawaban yang paling tepat';
+                panelTitleEl.textContent = 'Stimulus / Konteks Materi';
+            } else if (q.tipeSoal === 'Pilihan Ganda Kompleks') {
+                hintEl.textContent = 'Centang lebih dari satu jawaban yang benar';
+                panelTitleEl.textContent = 'Stimulus / Konteks Materi';
+            } else if (q.tipeSoal === 'Soal Bergambar') {
+                hintEl.textContent = 'Amati gambar di panel kiri, lalu pilih jawaban tepat';
+                panelTitleEl.textContent = 'Ilustrasi / Gambar Soal';
+            } else if (q.tipeSoal === 'Benar - Salah') {
+                hintEl.textContent = 'Tentukan pernyataan Benar atau Salah';
+                panelTitleEl.textContent = 'Stimulus / Konteks Materi';
+            } else if (q.tipeSoal === 'Isian Singkat') {
+                hintEl.textContent = 'Ketik jawaban singkat & tepat pada kolom';
+                panelTitleEl.textContent = 'Stimulus / Konteks Materi';
+            }
+
+            // Render Stimulus atau Gambar SVG (Panel Kiri)
+            const stimulusContainer = document.getElementById('stimulus-container');
+            stimulusContainer.className = `p-5 sm:p-6 overflow-y-auto flex-grow text-slate-700 leading-relaxed space-y-4 ${state.fontSizeClass}`;
+            
+            if (q.tipeSoal === 'Soal Bergambar') {
+                stimulusContainer.innerHTML = q.stimulus;
+            } else {
+                stimulusContainer.innerHTML = `
+                    <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 shadow-2xs">
+                        <p class="whitespace-pre-line">${formatRichText(q.stimulus)}</p>
+                    </div>
+                `;
+            }
+
+            // Render Pertanyaan & Opsi Jawaban (Panel Kanan)
+            const answerContainer = document.getElementById('answer-container');
+            answerContainer.className = `p-5 sm:p-6 overflow-y-auto flex-grow space-y-6 ${state.fontSizeClass}`;
+
+            let optionsHTML = '';
+            const currentAns = state.answers[index];
+
+            if (q.tipeSoal === 'Pilihan Ganda' || q.tipeSoal === 'Soal Bergambar') {
+                optionsHTML = `<div class="space-y-3">`;
+                for (const [key, text] of Object.entries(q.pilihan)) {
+                    const isSelected = currentAns === key;
+                    optionsHTML += `
+                        <label onclick="selectPG('${key}')" 
+                            class="flex items-start gap-3.5 p-4 rounded-xl border-2 transition cursor-pointer select-none ${isSelected ? 'border-blue-600 bg-blue-50/70 shadow-xs' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'}">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-300'}">
+                                ${key}
+                            </div>
+                            <div class="pt-1 text-slate-800 font-medium">${formatRichText(text)}</div>
+                        </label>
+                    `;
+                }
+                optionsHTML += `</div>`;
+
+            } else if (q.tipeSoal === 'Pilihan Ganda Kompleks') {
+                const selectedArr = Array.isArray(currentAns) ? currentAns : [];
+                optionsHTML = `<div class="space-y-3">`;
+                for (const [key, text] of Object.entries(q.pilihan)) {
+                    const isChecked = selectedArr.includes(key);
+                    optionsHTML += `
+                        <label onclick="togglePGK('${key}')" 
+                            class="flex items-start gap-3.5 p-4 rounded-xl border-2 transition cursor-pointer select-none ${isChecked ? 'border-blue-600 bg-blue-50/70 shadow-xs' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'}">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 transition ${isChecked ? 'bg-blue-600 text-white' : 'bg-white text-transparent border-2 border-slate-300'}">
+                                <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <span class="font-bold text-navy-900 mr-1.5">${key}.</span>
+                                <span class="text-slate-800 font-medium">${formatRichText(text)}</span>
+                            </div>
+                        </label>
+                    `;
+                }
+                optionsHTML += `</div>`;
+
+            } else if (q.tipeSoal === 'Benar - Salah') {
+                optionsHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">`;
+                for (const [key, text] of Object.entries(q.pilihan)) {
+                    const isSelected = currentAns === key;
+                    const isTrueOption = text === 'BENAR';
+                    const activeStyle = isSelected 
+                        ? (isTrueOption ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-rose-600 bg-rose-50 text-rose-900')
+                        : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700';
+
+                    optionsHTML += `
+                        <label onclick="selectPG('${key}')" 
+                            class="flex items-center justify-center gap-3 p-5 rounded-xl border-2 font-bold text-base transition cursor-pointer select-none shadow-2xs ${activeStyle}">
+                            <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? (isTrueOption ? 'border-emerald-600' : 'border-rose-600') : 'border-slate-300'}">
+                                ${isSelected ? `<div class="w-2.5 h-2.5 rounded-full ${isTrueOption ? 'bg-emerald-600' : 'bg-rose-600'}"></div>` : ''}
+                            </div>
+                            <span>${text}</span>
+                        </label>
+                    `;
+                }
+                optionsHTML += `</div>`;
+
+            } else if (q.tipeSoal === 'Isian Singkat') {
+                const val = currentAns || '';
+                optionsHTML = `
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3 shadow-2xs">
+                        <label for="short-answer-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                            Jawaban Isian Singkat Anda:
+                        </label>
+                        <input type="text" id="short-answer-input" value="${escapeHtml(val)}" oninput="inputIsianSingkat(this.value)"
+                            placeholder="Ketik istilah jawaban di sini..." autocomplete="off"
+                            class="w-full px-4 py-3.5 text-lg font-mono font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition">
+                        <p class="text-xs text-slate-500 flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-blue-600"></i>
+                            Tuliskan istilah yang singkat, jelas, dan tepat (tidak peka huruf besar/kecil).
+                        </p>
+                    </div>
+                `;
+            }
+
+            answerContainer.innerHTML = `
+                <div class="font-semibold text-slate-900 leading-relaxed">
+                    ${formatRichText(q.pertanyaan)}
+                </div>
+                ${optionsHTML}
+            `;
+
+            // Update Status Checkbox Ragu-Ragu
+            document.getElementById('doubt-checkbox').checked = state.doubts[index];
+
+            // Update Tombol Prev / Next / Selesai
+            document.getElementById('btn-prev').disabled = (index === 0);
+            if (index === soalData.length - 1) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-finish').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-finish').classList.add('hidden');
+            }
+
+            renderQuestionGrid();
+            lucide.createIcons();
+        }
+
+        // 7. HANDLER INPUT JAWABAN & RAGU-RAGU
+        function selectPG(optionKey) {
+            state.answers[state.currentIndex] = optionKey;
+            loadQuestion(state.currentIndex);
+        }
+
+        function togglePGK(optionKey) {
+            let current = state.answers[state.currentIndex];
+            if (!Array.isArray(current)) current = [];
+
+            if (current.includes(optionKey)) {
+                current = current.filter(item => item !== optionKey);
+            } else {
+                current.push(optionKey);
+                current.sort();
+            }
+
+            state.answers[state.currentIndex] = current.length > 0 ? current : null;
+            loadQuestion(state.currentIndex);
+        }
+
+        function inputIsianSingkat(val) {
+            const cleaned = val.trim();
+            state.answers[state.currentIndex] = cleaned.length > 0 ? cleaned : null;
+            renderQuestionGrid();
+        }
+
+        function toggleDoubt() {
+            const isChecked = document.getElementById('doubt-checkbox').checked;
+            state.doubts[state.currentIndex] = isChecked;
+            renderQuestionGrid();
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) loadQuestion(state.currentIndex - 1);
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < soalData.length - 1) loadQuestion(state.currentIndex + 1);
+        }
+
+        // 8. RENDER GRID SIDEBAR & STATISTIK
+        function isQuestionAnswered(idx) {
+            const ans = state.answers[idx];
+            if (ans === null || ans === undefined) return false;
+            if (Array.isArray(ans)) return ans.length > 0;
+            return String(ans).trim() !== '';
+        }
+
+        function renderQuestionGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            let countAnswered = 0;
+            let countDoubt = 0;
+            let countUnanswered = 0;
+
+            soalData.forEach((item, idx) => {
+                const answered = isQuestionAnswered(idx);
+                const doubt = state.doubts[idx];
+                const isActive = idx === state.currentIndex;
+
+                if (doubt) countDoubt++;
+                else if (answered) countAnswered++;
+                else countUnanswered++;
+
+                let btnColorClass = 'bg-slate-200 text-slate-700 hover:bg-slate-300 border-slate-300';
+                if (doubt) {
+                    btnColorClass = 'bg-amber-400 text-slate-900 hover:bg-amber-500 border-amber-500 font-extrabold';
+                } else if (answered) {
+                    btnColorClass = 'bg-emerald-500 text-white hover:bg-emerald-600 border-emerald-600 font-bold';
+                }
+
+                const activeRingClass = isActive ? 'ring-2 ring-offset-2 ring-navy-800 scale-105' : '';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `relative h-10 rounded-lg border text-xs sm:text-sm transition flex items-center justify-center cursor-pointer ${btnColorClass} ${activeRingClass}`;
+                btn.onclick = () => {
+                    loadQuestion(idx);
+                    if (window.innerWidth < 1024) toggleMobileNav(false);
+                };
+
+                btn.innerHTML = `
+                    <span>${item.nomorSoal}</span>
+                    ${doubt ? `<span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-slate-900 text-amber-400 rounded-full flex items-center justify-center text-[9px] font-bold">✓</span>` : ''}
+                `;
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('count-answered').textContent = countAnswered;
+            document.getElementById('count-doubt').textContent = countDoubt;
+            document.getElementById('count-unanswered').textContent = countUnanswered;
+        }
+
+        // 9. KONTROL UI TAMBAHAN (FONT SIZE & SIDEBAR MOBILE)
+        function setFontSize(sizeClass) {
+            state.fontSizeClass = sizeClass;
+            loadQuestion(state.currentIndex);
+        }
+
+        function toggleMobileNav(forceState) {
+            const sidebar = document.getElementById('nav-sidebar');
+            const backdrop = document.getElementById('nav-backdrop');
+            const isOpen = !sidebar.classList.contains('translate-x-full');
+            const shouldOpen = forceState !== undefined ? forceState : !isOpen;
+
+            if (shouldOpen) {
+                sidebar.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // 10. MODAL KONFIRMASI BERTAHAP
+        function openSubmitModal() {
+            let answered = 0, doubt = 0, unanswered = 0;
+            soalData.forEach((_, idx) => {
+                if (state.doubts[idx]) doubt++;
+                else if (isQuestionAnswered(idx)) answered++;
+                else unanswered++;
+            });
+
+            document.getElementById('modal-stat-answered').textContent = `${answered} Soal`;
+            document.getElementById('modal-stat-doubt').textContent = `${doubt} Soal`;
+            document.getElementById('modal-stat-unanswered').textContent = `${unanswered} Soal`;
+
+            const warningBox = document.getElementById('modal-warning-box');
+            if (doubt > 0 || unanswered > 0) {
+                warningBox.classList.remove('hidden');
+            } else {
+                warningBox.classList.add('hidden');
+            }
+
+            document.getElementById('modal-step-1').classList.remove('hidden');
+            document.getElementById('modal-step-2').classList.add('hidden');
+            document.getElementById('final-confirm-checkbox').checked = false;
+            document.getElementById('btn-final-submit').disabled = true;
+
+            const modal = document.getElementById('submit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSubmitModal() {
+            const modal = document.getElementById('submit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function goToModalStep2() {
+            document.getElementById('modal-step-1').classList.add('hidden');
+            document.getElementById('modal-step-2').classList.remove('hidden');
+        }
+
+        function toggleFinalSubmitBtn() {
+            document.getElementById('btn-final-submit').disabled = !document.getElementById('final-confirm-checkbox').checked;
+        }
+
+        // 11. KALKULASI SKOR SESUAI PEDOMAN PENSKORAN (4 POIN/SOAL, PARSIAL 2 POIN UNTUK PGK)
+        function evaluateQuestion(q, userAns) {
+            if (!isQuestionAnswered(q.nomorSoal - 1)) {
+                return { status: 'skipped', points: 0 };
+            }
+
+            if (q.tipeSoal === 'Pilihan Ganda' || q.tipeSoal === 'Soal Bergambar' || q.tipeSoal === 'Benar - Salah') {
+                const isRight = userAns === q.kunciJawaban;
+                return { status: isRight ? 'correct' : 'wrong', points: isRight ? 4 : 0 };
+            }
+
+            if (q.tipeSoal === 'Pilihan Ganda Kompleks') {
+                const expectedArr = q.kunciJawaban.split(',').map(s => s.trim()).sort();
+                const userArr = Array.isArray(userAns) ? [...userAns].sort() : [];
+                
+                const isExactMatch = expectedArr.length === userArr.length && expectedArr.every((val, idx) => val === userArr[idx]);
+                if (isExactMatch) {
+                    return { status: 'correct', points: 4 };
+                }
+                // Pedoman penskoran: dijawab sebagian benar (tanpa memilih opsi salah) mendapat skor 2
+                const hasWrongChoice = userArr.some(choice => !expectedArr.includes(choice));
+                const hasAtLeastOneRight = userArr.some(choice => expectedArr.includes(choice));
+                if (!hasWrongChoice && hasAtLeastOneRight) {
+                    return { status: 'partial', points: 2 };
+                }
+                return { status: 'wrong', points: 0 };
+            }
+
+            if (q.tipeSoal === 'Isian Singkat') {
+                const userStr = String(userAns).trim().toLowerCase();
+                const validList = q.acceptedAnswers || [String(q.kunciJawaban).trim().toLowerCase()];
+                const isRight = validList.includes(userStr);
+                return { status: isRight ? 'correct' : 'wrong', points: isRight ? 4 : 0 };
+            }
+
+            return { status: 'wrong', points: 0 };
+        }
+
+        function submitExam(isAutoSubmit = false) {
+            if (state.isSubmitted) return;
+            state.isSubmitted = true;
+            clearInterval(state.timerInterval);
+            closeSubmitModal();
+
+            // Hitung Durasi Pengerjaan
+            const elapsedSeconds = TOTAL_TIME_SECONDS - state.timeLeft;
+            const mins = Math.floor(elapsedSeconds / 60);
+            const secs = elapsedSeconds % 60;
+            const durationText = `${mins} menit ${secs} detik`;
+
+            // Evaluasi Semua Soal
+            let correctCount = 0;
+            let partialCount = 0;
+            let wrongCount = 0;
+            let skippedCount = 0;
+            let totalPoints = 0;
+            const evaluationDetails = [];
+
+            soalData.forEach((q, idx) => {
+                const userAns = state.answers[idx];
+                const evalRes = evaluateQuestion(q, userAns);
+
+                totalPoints += evalRes.points;
+                if (evalRes.status === 'correct') correctCount++;
+                else if (evalRes.status === 'partial') partialCount++;
+                else if (evalRes.status === 'wrong') wrongCount++;
+                else skippedCount++;
+
+                evaluationDetails.push({
+                    soal: q,
+                    userAns: userAns,
+                    status: evalRes.status,
+                    points: evalRes.points
+                });
+            });
+
+            // Nilai Akhir = (Total Skor Perolehan / 100) * 100
+            const finalScore = totalPoints;
+
+            // Tampilkan Halaman Hasil
+            document.getElementById('exam-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.remove('flex');
+            const resultScreen = document.getElementById('result-screen');
+            resultScreen.classList.remove('hidden');
+            resultScreen.classList.add('flex');
+
+            if (isAutoSubmit) {
+                document.getElementById('autosubmit-banner').classList.remove('hidden');
+            }
+
+            // Isi Data Dashboard Hasil
+            document.getElementById('res-student-name').textContent = state.studentName;
+            document.getElementById('res-student-class').textContent = `Kelas ${state.studentClass}`;
+            document.getElementById('res-final-score').textContent = finalScore;
+            document.getElementById('res-duration').textContent = durationText;
+
+            // Predikat Nilai
+            const badge = document.getElementById('res-predicate-badge');
+            const feedback = document.getElementById('res-feedback-text');
+            if (finalScore >= 85) {
+                badge.textContent = 'Sangat Kompeten';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+                feedback.textContent = 'Luar biasa! Anda menguasai materi perangkat lunak aplikasi dan fitur-fiturnya dengan sangat baik.';
+            } else if (finalScore >= 70) {
+                badge.textContent = 'Kompeten';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800';
+                feedback.textContent = 'Bagus! Pemahaman Anda sudah baik, silakan tinjau kembali soal yang masih keliru.';
+            } else {
+                badge.textContent = 'Perlu Penguatan';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                feedback.textContent = 'Tetap semangat! Pelajari pembahasan di bawah untuk memperdalam materi Perangkat Lunak Aplikasi.';
+            }
+
+            // Statistik & Infografis
+            const total = soalData.length;
+            const wrongOrPartialCount = wrongCount + partialCount;
+            const correctPct = Math.round((correctCount / total) * 100);
+            const wrongPct = Math.round((wrongOrPartialCount / total) * 100);
+            const skippedPct = Math.round((skippedCount / total) * 100);
+
+            document.getElementById('res-correct-count').textContent = correctCount;
+            document.getElementById('res-correct-pct').textContent = `${correctPct}% dari total`;
+            document.getElementById('res-wrong-count').textContent = wrongOrPartialCount;
+            document.getElementById('res-wrong-pct').textContent = partialCount > 0 ? `${wrongCount} salah, ${partialCount} parsial` : `${wrongPct}% dari total`;
+            document.getElementById('res-skipped-count').textContent = skippedCount;
+            document.getElementById('res-skipped-pct').textContent = `${skippedPct}% dari total`;
+
+            setTimeout(() => {
+                document.getElementById('bar-correct').style.width = `${(correctCount / total) * 100}%`;
+                document.getElementById('bar-partial').style.width = `${(partialCount / total) * 100}%`;
+                document.getElementById('bar-wrong').style.width = `${(wrongCount / total) * 100}%`;
+                document.getElementById('bar-skipped').style.width = `${(skippedCount / total) * 100}%`;
+            }, 100);
+
+            // Render Review Lembar Jawaban
+            window.latestEvaluation = evaluationDetails;
+            window.latestPayload = {
+                nama: state.studentName,
+                kelas: state.studentClass,
+                nilai: finalScore,
+                benar: correctCount,
+                salahParsial: wrongOrPartialCount,
+                kosong: skippedCount,
+                durasi: durationText,
+                detailJawaban: evaluationDetails.map(d => `${d.soal.nomorSoal}:${Array.isArray(d.userAns) ? d.userAns.join('+') : (d.userAns || '-')}`).join(' | ')
+            };
+
+            renderReviewList('all');
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Kirim Otomatis ke Google Spreadsheet
+            sendResultToSpreadsheet(window.latestPayload);
+        }
+
+        // 12. INTEGRASI PENGIRIMAN DATA KE GOOGLE SPREADSHEET (KOMPATIBEL GITHUB PAGES)
+        async function sendResultToSpreadsheet(payload) {
+            const banner = document.getElementById('sync-status-banner');
+            const iconWrap = document.getElementById('sync-icon-wrapper');
+            const titleEl = document.getElementById('sync-status-title');
+            const descEl = document.getElementById('sync-status-desc');
+            const retryBtn = document.getElementById('btn-retry-sync');
+
+            // Simpan cadangan lokal di browser (localStorage) agar data tidak pernah hilang
+            try {
+                const localHistory = JSON.parse(localStorage.getItem('cbt_local_history') || '[]');
+                localHistory.unshift({ waktu: new Date().toLocaleString('id-ID'), ...payload });
+                localStorage.setItem('cbt_local_history', JSON.stringify(localHistory));
+            } catch (err) {
+                console.warn('LocalStorage backup tidak tersedia:', err);
+            }
+
+            const activeUrl = getActiveScriptUrl();
+
+            // Cek apakah URL Apps Script sudah dikonfigurasi oleh guru
+            if (!activeUrl) {
+                banner.className = "p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 flex flex-wrap items-center justify-between gap-3 shadow-sm";
+                iconWrap.className = "w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0";
+                iconWrap.innerHTML = `<i data-lucide="alert-triangle" class="w-5 h-5"></i>`;
+                titleEl.textContent = "URL Google Spreadsheet Belum Diatur";
+                descEl.textContent = "Hasil tersimpan sementara di browser ini. Klik 'Atur URL Spreadsheet' untuk menghubungkan ke Google Sheets.";
+                retryBtn.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            // Tampilkan status sedang mengirim
+            banner.className = "p-4 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900 flex flex-wrap items-center justify-between gap-3 shadow-sm";
+            iconWrap.className = "w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0";
+            iconWrap.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>`;
+            titleEl.textContent = "Menyimpan Hasil ke Google Spreadsheet...";
+            descEl.textContent = "Mohon tunggu, sedang menyinkronkan nilai ke database guru...";
+            retryBtn.classList.add('hidden');
+            lucide.createIcons();
+
+            try {
+                // Menggunakan mode 'no-cors' & text/plain agar terhindar dari blokir CORS browser saat diakses dari GitHub Pages
+                await fetch(activeUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                banner.className = "p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 flex flex-wrap items-center justify-between gap-3 shadow-sm";
+                iconWrap.className = "w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0";
+                iconWrap.innerHTML = `<i data-lucide="cloud-check" class="w-5 h-5"></i>`;
+                titleEl.textContent = "Berhasil Tersimpan di Google Spreadsheet!";
+                descEl.textContent = `Data nilai atas nama ${payload.nama} (${payload.kelas}) telah direkap otomatis ke Spreadsheet guru.`;
+                retryBtn.classList.add('hidden');
+            } catch (error) {
+                console.error("Gagal mengirim ke Google Spreadsheet:", error);
+                banner.className = "p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 flex flex-wrap items-center justify-between gap-3 shadow-sm";
+                iconWrap.className = "w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0";
+                iconWrap.innerHTML = `<i data-lucide="wifi-off" class="w-5 h-5"></i>`;
+                titleEl.textContent = "Gagal Mengirim ke Google Spreadsheet";
+                descEl.textContent = "Periksa koneksi internet Anda lalu klik tombol 'Kirim Ulang'.";
+                retryBtn.classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function retrySyncToSpreadsheet() {
+            if (window.latestPayload) {
+                sendResultToSpreadsheet(window.latestPayload);
+            }
+        }
+
+        function toggleSetupGuideModal() {
+            const modal = document.getElementById('setup-guide-modal');
+            const isHidden = modal.classList.contains('hidden');
+            if (isHidden) {
+                const currentUrl = getActiveScriptUrl();
+                document.getElementById('input-script-url').value = currentUrl;
+                updateShareableLinkUI(currentUrl);
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            lucide.createIcons();
+        }
+
+        function saveScriptUrlFromUI() {
+            const inputVal = document.getElementById('input-script-url').value.trim();
+            if (!inputVal.startsWith('https://script.google.com/')) {
+                document.getElementById('input-script-url').classList.add('border-rose-500');
+                return;
+            }
+            document.getElementById('input-script-url').classList.remove('border-rose-500');
+            localStorage.setItem('cbt_google_script_url', inputVal);
+            updateConnectionBadge();
+            updateShareableLinkUI(inputVal);
+            if (window.latestPayload) {
+                sendResultToSpreadsheet(window.latestPayload);
+            }
+        }
+
+        function updateShareableLinkUI(scriptUrl) {
+            const box = document.getElementById('shareable-github-box');
+            const output = document.getElementById('shareable-github-url');
+            if (scriptUrl) {
+                const baseUrl = window.location.origin + window.location.pathname;
+                output.value = `${baseUrl}?api=${encodeURIComponent(scriptUrl)}`;
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function copyShareableUrl() {
+            const input = document.getElementById('shareable-github-url');
+            input.select();
+            document.execCommand('copy');
+        }
+
+        function copyAppsScriptCode() {
+            const codeText = document.getElementById('apps-script-code').innerText;
+            const tempArea = document.createElement('textarea');
+            tempArea.value = codeText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+        }
+
+        // ==================== BACA REKAP NILAI DARI GOOGLE SPREADSHEET ====================
+        function openRecapModal() {
+            const modal = document.getElementById('recap-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            fetchRecapFromSpreadsheet();
+        }
+
+        function closeRecapModal() {
+            const modal = document.getElementById('recap-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function fetchRecapFromSpreadsheet() {
+            const content = document.getElementById('recap-content');
+            const activeUrl = getActiveScriptUrl();
+
+            if (!activeUrl) {
+                const localData = JSON.parse(localStorage.getItem('cbt_local_history') || '[]');
+                renderRecapTable(localData, true);
+                return;
+            }
+
+            content.innerHTML = `
+                <div class="py-12 text-center space-y-3 text-slate-500">
+                    <i data-lucide="loader-2" class="w-8 h-8 animate-spin mx-auto text-navy-800"></i>
+                    <p class="text-sm font-medium">Mengambil data rekap nilai dari Google Spreadsheet...</p>
+                </div>
+            `;
+            lucide.createIcons();
+
+            try {
+                const response = await fetch(activeUrl);
+                const data = await response.json();
+                renderRecapTable(Array.isArray(data) ? data.reverse() : [], false);
+            } catch (err) {
+                const localData = JSON.parse(localStorage.getItem('cbt_local_history') || '[]');
+                renderRecapTable(localData, true);
+            }
+        }
+
+        function renderRecapTable(rows, isLocalFallback) {
+            const content = document.getElementById('recap-content');
+            const notice = isLocalFallback 
+                ? `<div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">Menampilkan riwayat pengerjaan lokal di perangkat ini. Hubungkan URL Google Spreadsheet untuk melihat rekap seluruh siswa secara online.</div>`
+                : `<div class="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center justify-between"><span>Menampilkan data langsung dari <strong>Google Spreadsheet</strong> (${rows.length} peserta).</span></div>`;
+
+            if (!rows || rows.length === 0) {
+                content.innerHTML = `${notice}<div class="text-center py-10 text-sm text-slate-500">Belum ada data hasil ujian yang tercatat.</div>`;
+                return;
+            }
+
+            let tableRows = rows.map((r, i) => {
+                const waktuStr = r.waktu ? new Date(r.waktu).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+                return `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2.5 px-3 text-xs text-slate-500">${i + 1}</td>
+                        <td class="py-2.5 px-3 text-xs font-bold text-slate-900">${escapeHtml(r.nama || '-')}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-700">${escapeHtml(r.kelas || '-')}</td>
+                        <td class="py-2.5 px-3 text-xs font-mono font-extrabold text-emerald-700">${r.nilai ?? 0}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600">${r.benar ?? 0}B / ${r.salahParsial ?? 0}S / ${r.kosong ?? 0}K</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-500">${escapeHtml(r.durasi || '-')}</td>
+                        <td class="py-2.5 px-3 text-[11px] text-slate-400">${waktuStr}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            content.innerHTML = `
+                ${notice}
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-600">
+                                <th class="py-2.5 px-3">No</th>
+                                <th class="py-2.5 px-3">Nama Peserta</th>
+                                <th class="py-2.5 px-3">Kelas</th>
+                                <th class="py-2.5 px-3">Nilai</th>
+                                <th class="py-2.5 px-3">Rincian</th>
+                                <th class="py-2.5 px-3">Durasi</th>
+                                <th class="py-2.5 px-3">Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody>${tableRows}</tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function filterReview(filterType) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg font-semibold bg-navy-800 text-white cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+                }
+            });
+            renderReviewList(filterType);
+        }
+
+        function renderReviewList(filterType) {
+            const container = document.getElementById('review-list');
+            container.innerHTML = '';
+
+            const filtered = window.latestEvaluation.filter(item => {
+                if (filterType === 'correct') return item.status === 'correct';
+                if (filterType === 'wrong') return item.status === 'wrong' || item.status === 'partial' || item.status === 'skipped';
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">
+                        Tidak ada butir soal pada kategori filter ini.
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const { soal, userAns, status, points } = item;
+
+                let statusBadge = '';
+                let borderAccent = '';
+                if (status === 'correct') {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i data-lucide="check" class="w-3.5 h-3.5"></i> Benar (Skor ${points})</span>`;
+                    borderAccent = 'border-l-4 border-l-emerald-500';
+                } else if (status === 'partial') {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Sebagian Benar (Skor ${points})</span>`;
+                    borderAccent = 'border-l-4 border-l-amber-400';
+                } else if (status === 'wrong') {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800"><i data-lucide="x" class="w-3.5 h-3.5"></i> Salah (Skor 0)</span>`;
+                    borderAccent = 'border-l-4 border-l-rose-500';
+                } else {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700"><i data-lucide="minus" class="w-3.5 h-3.5"></i> Tidak Dijawab (Skor 0)</span>`;
+                    borderAccent = 'border-l-4 border-l-slate-400';
+                }
+
+                const formattedUserAns = formatReadableAnswer(soal, userAns);
+                const formattedKeyAns = formatReadableAnswer(soal, soal.kunciJawaban);
+
+                const stimulusDisplay = soal.tipeSoal === 'Soal Bergambar'
+                    ? `<div class="max-w-lg mx-auto">${soal.stimulus}</div>`
+                    : `<p>${formatRichText(soal.stimulus)}</p>`;
+
+                const card = document.createElement('article');
+                card.className = `bg-white rounded-2xl shadow-2xs border border-slate-200 overflow-hidden ${borderAccent}`;
+                card.innerHTML = `
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono font-bold text-sm bg-navy-800 text-white px-2.5 py-0.5 rounded">No. ${soal.nomorSoal}</span>
+                            <span class="text-xs font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded border border-slate-200">${soal.tipeSoal}</span>
+                            <span class="hidden sm:inline-block text-xs text-slate-500">(${soal.levelKognitif})</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+
+                    <div class="p-5 sm:p-6 space-y-4">
+                        <!-- Stimulus / Gambar -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 leading-relaxed">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                                ${soal.tipeSoal === 'Soal Bergambar' ? 'Gambar Soal:' : 'Konteks / Stimulus:'}
+                            </span>
+                            ${stimulusDisplay}
+                        </div>
+
+                        <div class="text-sm sm:text-base font-semibold text-slate-900">
+                            ${formatRichText(soal.pertanyaan)}
+                        </div>
+
+                        <!-- Perbandingan Jawaban -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                            <div class="p-3.5 rounded-xl border ${status === 'correct' ? 'bg-emerald-50/60 border-emerald-200' : (status === 'partial' ? 'bg-amber-50/60 border-amber-200' : 'bg-rose-50/60 border-rose-200')}">
+                                <span class="text-[11px] font-bold uppercase tracking-wider ${status === 'correct' ? 'text-emerald-700' : (status === 'partial' ? 'text-amber-700' : 'text-rose-700')} block mb-1">
+                                    Jawaban Anda:
+                                </span>
+                                <div class="text-sm font-bold text-slate-900">${formattedUserAns}</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 block mb-1">
+                                    Kunci Jawaban Asli:
+                                </span>
+                                <div class="text-sm font-bold text-navy-900">${formattedKeyAns}</div>
+                            </div>
+                        </div>
+
+                        <!-- Langkah Pembahasan -->
+                        <div class="p-4 sm:p-5 rounded-xl bg-emerald-50/40 border border-emerald-200/80 space-y-1.5">
+                            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-600"></i>
+                                <span>Pembahasan & Pedoman Penskoran</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                ${formatRichText(soal.pembahasan)}
+                            </p>
+                            <p class="text-[11px] text-slate-500 pt-1 italic">
+                                Kriteria: ${soal.kriteriaPenskoran}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // 12. HELPER FORMATTING
+        function formatReadableAnswer(soal, ans) {
+            if (ans === null || ans === undefined || ans === '') {
+                return '<span class="text-slate-400 italic font-normal">Tidak dijawab</span>';
+            }
+
+            if (soal.tipeSoal === 'Pilihan Ganda' || soal.tipeSoal === 'Soal Bergambar' || soal.tipeSoal === 'Benar - Salah') {
+                const text = soal.pilihan[ans] || '';
+                return `<span class="font-mono bg-white px-2 py-0.5 rounded border border-slate-200 mr-1.5">${ans}</span> ${escapeHtml(text)}`;
+            }
+
+            if (soal.tipeSoal === 'Pilihan Ganda Kompleks') {
+                const keys = Array.isArray(ans) ? ans : ans.split(',').map(s => s.trim());
+                return keys.map(k => `<div class="mb-1 last:mb-0"><span class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 mr-1">${k}</span> ${escapeHtml(soal.pilihan[k] || '')}</div>`).join('');
+            }
+
+            // Isian Singkat
+            if (ans === soal.kunciJawaban && soal.nomorSoal === 22) {
+                return `<span class="font-mono text-base bg-white px-2.5 py-0.5 rounded border border-slate-200">Paste (Tempel / Lekatkan)</span>`;
+            }
+            if (ans === soal.kunciJawaban && soal.nomorSoal === 23) {
+                return `<span class="font-mono text-base bg-white px-2.5 py-0.5 rounded border border-slate-200">Slides (Salindia)</span>`;
+            }
+            if (ans === soal.kunciJawaban && soal.nomorSoal === 24) {
+                return `<span class="font-mono text-base bg-white px-2.5 py-0.5 rounded border border-slate-200">Underscore (Underline)</span>`;
+            }
+            if (ans === soal.kunciJawaban && soal.nomorSoal === 25) {
+                return `<span class="font-mono text-base bg-white px-2.5 py-0.5 rounded border border-slate-200">Table (Tabel)</span>`;
+            }
+
+            return `<span class="font-mono text-base bg-white px-2.5 py-0.5 rounded border border-slate-200">${escapeHtml(String(ans))}</span>`;
+        }
+
+        function formatRichText(text) {
+            // Menonjolkan tombol shortcut seperti [Ctrl-C], [PrtScr], dll.
+            return escapeHtml(text).replace(/(\[(?:Ctrl|Alt|Shift|PrtScr)[^\]]*\])/g, '<span class="kbd-tag">$1</span>');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
